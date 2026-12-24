@@ -11,7 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-import { CONFIG, STATE } from './config.js?v=4';
+import { CONFIG, STATE } from './config.js?v=5';
 
 export let scene;
 export let camera;
@@ -143,12 +143,8 @@ function setNarrowFraming() {
 }
 
 function setWideFraming() {
-    // 纯画面模式（?clean=1）：镜头推近、视线抬到树身中段，让树占满整个窗口
-    const clean = /(?:[?&])clean(?:=1)?(?:&|$|=)/.test(window.location.search);
-    const z = clean ? 30 : CONFIG.camera.z;
-    const y = clean ? 11.5 : 2;
-    camera.position.set(0, y, z);
-    if (controls) controls.target.set(0, y, 0);
+    camera.position.set(0, 2, CONFIG.camera.z);
+    if (controls) controls.target.set(0, 2, 0);
     framedDistance = null;
 }
 

@@ -1,11 +1,11 @@
 /**
  * 界面：加载遮罩、上传按钮、首次引导、保存图片、快捷键、状态条。
  */
-import { STATE } from './config.js?v=4';
-import { handleImageUpload } from './photos.js?v=4';
-import { saveImage } from './capture.js?v=4';
-import { isDemoMode } from './demo.js?v=4';
-import { playLetterCue, unlockAudio } from './audio.js?v=4';
+import { STATE } from './config.js?v=5';
+import { handleImageUpload } from './photos.js?v=5';
+import { saveImage } from './capture.js?v=5';
+import { isDemoMode } from './demo.js?v=5';
+import { playLetterCue } from './audio.js?v=5';
 
 const SEEN_KEY = 'grand-luxury-tree:onboarded';
 
@@ -60,53 +60,8 @@ export function initUI() {
     const giftBtn = document.getElementById('gift-start');
     if (giftBtn) giftBtn.addEventListener('click', onGiftStart);
 
-    if (isCleanMode()) applyCleanMode();
 
     if (!isDemoMode() && !hasSeenOnboarding() && !giftEl) toggleOnboarding(true);
-}
-
-/* ---------- 纯画面模式（?clean=1）：只留树和星空，方便截图 ---------- */
-export function isCleanMode() {
-    return /(?:[?&])clean(?:=1)?(?:&|$|=)/.test(window.location.search);
-}
-
-function applyCleanMode() {
-    // 开场卡片与手势引导都不弹，页面一打开就是成树的画面
-    if (giftEl) {
-        giftEl.hidden = true;
-        giftEl.style.display = 'none';
-    }
-    if (onboardingEl) onboardingEl.hidden = true;
-    const camPanel = document.getElementById('webcam-wrapper');
-    if (camPanel) camPanel.hidden = true;
-
-    document.body.classList.add('ui-hidden-all');
-
-    // 点一下进浏览器全屏：地址栏和边框也去掉，截出来就是满屏
-    document.addEventListener('click', () => {
-        unlockAudio();
-        if (document.fullscreenElement) return;
-        const el = document.documentElement;
-        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-    });
-}
-
-/* ---------- 开场仪式 ---------- */
-
-function onGiftStart() {
-    if (!giftEl) return;
-
-    giftEl.classList.add('is-closing');
-    // 淡出期间先把动画留着，等透明度走完再彻底摘掉
-    setTimeout(() => {
-        if (!giftEl) return;
-        giftEl.hidden = true;
-        giftEl.style.display = 'none';
-    }, 640);
-
-    const cb = pendingStart;
-    pendingStart = null;
-    if (cb) cb();
 }
 
 /* ---------- 首次引导 ---------- */
