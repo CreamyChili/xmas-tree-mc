@@ -8,7 +8,7 @@
  *
  * 浏览器要求先有用户手势才能出声，所以音频上下文在点「点亮」那一下解锁。
  */
-import { PHASES } from './intro.js?v=3';
+import { PHASES } from './intro.js?v=4';
 
 let ctx = null;
 let master = null;
@@ -19,7 +19,7 @@ let unlocked = false;
 let muted = false;
 
 /* --- 背景音乐（文件放在站点根目录） --- */
-const BGM_URL = './bgm-winter.mp3?v=3';
+const BGM_URL = './bgm-winter.mp3?v=4';
 const BGM_INTRO_LEVEL = 0.30;   // 开场阶段压低，给音效点让路
 const BGM_LEVEL = 0.58;         // 成树之后抬起来的常态音量
 let bgmEl = null;
@@ -140,6 +140,8 @@ function startBgm() {
 
 /** 实在播不出来时，浮一个按钮，让用户点一下就出声 */
 function showBgmHint() {
+    // 纯画面模式（?clean=1）只要干净的画面，不浮任何文字按钮
+    if (/(?:[?&])clean(?:=1)?(?:&|$|=)/.test(window.location.search)) return;
     if (bgmHintEl) return;
     bgmHintEl = document.createElement('button');
     bgmHintEl.type = 'button';
