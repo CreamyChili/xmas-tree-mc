@@ -1,11 +1,11 @@
 /**
  * 界面：加载遮罩、上传按钮、首次引导、保存图片、快捷键、状态条。
  */
-import { STATE } from './config.js?v=5';
-import { handleImageUpload } from './photos.js?v=5';
-import { saveImage } from './capture.js?v=5';
-import { isDemoMode } from './demo.js?v=5';
-import { playLetterCue } from './audio.js?v=5';
+import { STATE } from './config.js?v=6';
+import { handleImageUpload } from './photos.js?v=6';
+import { saveImage } from './capture.js?v=6';
+import { isDemoMode } from './demo.js?v=6';
+import { playLetterCue } from './audio.js?v=6';
 
 const SEEN_KEY = 'grand-luxury-tree:onboarded';
 
@@ -60,8 +60,25 @@ export function initUI() {
     const giftBtn = document.getElementById('gift-start');
     if (giftBtn) giftBtn.addEventListener('click', onGiftStart);
 
-
     if (!isDemoMode() && !hasSeenOnboarding() && !giftEl) toggleOnboarding(true);
+}
+
+/* ---------- 开场仪式 ---------- */
+
+function onGiftStart() {
+    if (!giftEl) return;
+
+    giftEl.classList.add('is-closing');
+    // 淡出期间先把动画留着，等透明度走完再彻底摘掉
+    setTimeout(() => {
+        if (!giftEl) return;
+        giftEl.hidden = true;
+        giftEl.style.display = 'none';
+    }, 640);
+
+    const cb = pendingStart;
+    pendingStart = null;
+    if (cb) cb();
 }
 
 /* ---------- 首次引导 ---------- */
